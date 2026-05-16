@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Weather App</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="app">
+  <div class="stars" id="stars"></div>
+  <div class="clouds-bg" id="clouds"></div>
+
+  <div class="loading-overlay" id="loader">
+    <div class="loading-spinner">🌤️</div>
+    <div class="loading-text">Fetching your skies...</div>
+  </div>
+
+  <div class="inner" id="main" style="display:none">
+    <div class="top-bar">
+      <div class="search-wrap">
+        <i class="ti ti-search"></i>
+        <input type="text" id="searchInput" placeholder="Search city..." autocomplete="off"/>
+      </div>
+      <button class="loc-btn" id="locBtn" title="Use my location">
+        <i class="ti ti-current-location"></i>
+      </button>
+    </div>
+
+    <div class="hero" id="heroSection">
+      <div class="city-name" id="cityName">—</div>
+      <div class="country-time" id="countryTime">—</div>
+      <span class="big-icon" id="bigIcon">🌤️</span>
+      <div class="temp-hero" id="tempHero">—°</div>
+      <div class="feels-desc" id="feelsDesc">Feels like —°</div>
+      <div class="condition-text" id="condText">—</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-icon">💧</span><div class="stat-val" id="sHumidity">—</div><div class="stat-lbl">Humidity</div></div>
+      <div class="stat-card"><span class="stat-icon">💨</span><div class="stat-val" id="sWind">—</div><div class="stat-lbl">Wind</div></div>
+      <div class="stat-card"><span class="stat-icon">👁️</span><div class="stat-val" id="sVis">—</div><div class="stat-lbl">Visibility</div></div>
+      <div class="stat-card"><span class="stat-icon">🌡️</span><div class="stat-val" id="sDew">—</div><div class="stat-lbl">Dew Point</div></div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-header">
+        <i class="ti ti-sparkles"></i>
+        <span class="ai-title">AI Weather Insight</span>
+      </div>
+      <div class="ai-text loading" id="aiText">Analyzing conditions...</div>
+    </div>
+
+    <div class="section-title">Hourly Forecast</div>
+    <div class="hourly-scroll" id="hourlyScroll"></div>
+
+    <div class="section-title">7-Day Forecast</div>
+    <div class="forecast-list" id="forecastList"></div>
+
+    <div class="uv-bar-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:14px;font-weight:500;">UV Index</span>
+        <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;" id="uvVal">—</span>
+      </div>
+      <div class="uv-bar-bg">
+        <div class="uv-marker" id="uvMarker" style="margin-left:0"></div>
+      </div>
+      <div class="uv-labels">
+        <span>Low</span><span>Moderate</span><span>High</span><span>Very High</span><span>Extreme</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
